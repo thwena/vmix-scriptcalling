@@ -11,7 +11,12 @@ class VmixAPI:
     async def request(self, params=None):
         async with self.session.get(self.url, params=params, timeout=ClientTimeout(total=5), allow_redirects=False) as response:
             if response.status != 200:
-                raise RuntimeError(f"vMix HTTP {response.status}")
+                raw = await response.content.read(4096)
+                detail = " ".join(raw.decode("utf-8", errors="replace").split())[:500]
+                message = f"vMix HTTP {response.status}"
+                if detail:
+                    message += f": {detail}"
+                raise RuntimeError(message)
             return await response.text()
 
     async def state(self):
