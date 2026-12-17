@@ -10,7 +10,7 @@ In HACS, add `https://github.com/thwena/vmix-scriptcalling` as a custom reposito
 
 ## Automation actions
 
-- `vmix.start_script`: select the vMix instance and enter the exact script name.
+- `vmix.start_script`: select the named vMix device and enter the exact script name.
 - `vmix.stop_script`: same fields.
 - `vmix.execute_function`: native function with optional input and parameters.
 - `vmix.list_inputs`: returns the input list as action response data.
@@ -18,8 +18,10 @@ In HACS, add `https://github.com/thwena/vmix-scriptcalling` as a custom reposito
 ```yaml
 action: vmix.start_script
 data:
-  config_entry_id: YOUR_ENTRY_ID
+  device_id: YOUR_DEVICE_ID
   script_name: SabbathStartup
 ```
 
 Script names are entered manually; there is no script discovery or registration. State is polled every five seconds. Multiple instances are supported. Test with a harmless script before production use. HTTP success does not prove the script completed.
+
+Existing YAML actions using `config_entry_id` remain supported. New actions use the device selector, which displays the device name assigned in Home Assistant.
