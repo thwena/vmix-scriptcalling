@@ -5,7 +5,7 @@ from homeassistant.core import SupportsResponse
 from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
-from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import config_validation as cv, device_registry as dr
 from .api import VmixAPI
 
 DOMAIN = "vmix"
@@ -15,7 +15,18 @@ _LOGGER = logging.getLogger(__name__)
 async def async_setup(hass, config):
     hass.data.setdefault(DOMAIN, {})
     async def handle(call):
-        entry = hass.data[DOMAIN].get(call.data["config_entry_id"])
+        entry_id = call.data.get("config_entry_id")
+        if "device_id" in call.data:
+            device = dr.async_get(hass).async_get(call.data["device_id"])
+            if device is None:
+                raise HomeAssistantError("vMix device not found")
+            matches = {identifier for domain, identifier in device.identifiers
+                       if domain == DOMAIN and identifier in device.config_entries
+                       and identifier in hass.data[DOMAIN]}
+            if len(matches) != 1:
+                raise HomeAssistantError("Select a loaded vMix device")
+            entry_id = matches.pop()
+        entry = hass.data[DOMAIN].get(entry_id)
         if entry is None:
             raise HomeAssistantError("Select a loaded vMix instance")
         api, coordinator = entry
@@ -36,7 +47,7 @@ async def async_setup(hass, config):
                 await api.command(call.data["function"], **params)
         except Exception as exc:
             raise HomeAssistantError(f"vMix request failed: {exc}") from exc
-    base = {vol.Required("config_entry_id"): cv.string}
+    base = {vol.Exclusive("device_id", "instance"): cv.string, vol.Exclusive("config_entry_id", "instance"): cv.string}
     for service in ("start_script","stop_script"):
         hass.services.async_register(DOMAIN, service, handle, schema=vol.Schema({**base,vol.Required("script_name"):cv.string}))
     hass.services.async_register(DOMAIN,"list_inputs",handle,schema=vol.Schema(base),supports_response=SupportsResponse.ONLY)
