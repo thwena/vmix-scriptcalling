@@ -3,10 +3,12 @@
     "name": "Start Script",
     "description": "Send a request to the selected vMix instance.",
     "fields": {
-      "config_entry_id": {
+      "device_id": {
+        "name": "vMix Device",
+        "description": "Select the named vMix computer.",
         "required": true,
         "selector": {
-          "config_entry": {
+          "device": {
             "integration": "vmix"
           }
         }
@@ -15,7 +17,9 @@
         "required": true,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Script Name",
+        "description": "Enter the exact script name configured in vMix."
       }
     }
   },
@@ -23,10 +27,12 @@
     "name": "Stop Script",
     "description": "Send a request to the selected vMix instance.",
     "fields": {
-      "config_entry_id": {
+      "device_id": {
+        "name": "vMix Device",
+        "description": "Select the named vMix computer.",
         "required": true,
         "selector": {
-          "config_entry": {
+          "device": {
             "integration": "vmix"
           }
         }
@@ -35,7 +41,9 @@
         "required": true,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Script Name",
+        "description": "Enter the exact script name configured in vMix."
       }
     }
   },
@@ -43,10 +51,12 @@
     "name": "List Inputs",
     "description": "Send a request to the selected vMix instance.",
     "fields": {
-      "config_entry_id": {
+      "device_id": {
+        "name": "vMix Device",
+        "description": "Select the named vMix computer.",
         "required": true,
         "selector": {
-          "config_entry": {
+          "device": {
             "integration": "vmix"
           }
         }
@@ -57,10 +67,12 @@
     "name": "Execute Function",
     "description": "Send a request to the selected vMix instance.",
     "fields": {
-      "config_entry_id": {
+      "device_id": {
+        "name": "vMix Device",
+        "description": "Select the named vMix computer.",
         "required": true,
         "selector": {
-          "config_entry": {
+          "device": {
             "integration": "vmix"
           }
         }
@@ -69,37 +81,43 @@
         "required": true,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Function"
       },
       "input": {
         "required": false,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Input"
       },
       "Value": {
         "required": false,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Value"
       },
       "Duration": {
         "required": false,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Duration"
       },
       "SelectedName": {
         "required": false,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Selected Name"
       },
       "SelectedIndex": {
         "required": false,
         "selector": {
           "text": {}
-        }
+        },
+        "name": "Selected Index"
       },
       "input_mode": {
         "default": "name",
@@ -111,7 +129,8 @@
               "key"
             ]
           }
-        }
+        },
+        "name": "Input Lookup"
       }
     }
   }
