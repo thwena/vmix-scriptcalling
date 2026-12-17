@@ -1,0 +1,118 @@
+{
+  "start_script": {
+    "name": "Start Script",
+    "description": "Send a request to the selected vMix instance.",
+    "fields": {
+      "config_entry_id": {
+        "required": true,
+        "selector": {
+          "config_entry": {
+            "integration": "vmix"
+          }
+        }
+      },
+      "script_name": {
+        "required": true,
+        "selector": {
+          "text": {}
+        }
+      }
+    }
+  },
+  "stop_script": {
+    "name": "Stop Script",
+    "description": "Send a request to the selected vMix instance.",
+    "fields": {
+      "config_entry_id": {
+        "required": true,
+        "selector": {
+          "config_entry": {
+            "integration": "vmix"
+          }
+        }
+      },
+      "script_name": {
+        "required": true,
+        "selector": {
+          "text": {}
+        }
+      }
+    }
+  },
+  "list_inputs": {
+    "name": "List Inputs",
+    "description": "Send a request to the selected vMix instance.",
+    "fields": {
+      "config_entry_id": {
+        "required": true,
+        "selector": {
+          "config_entry": {
+            "integration": "vmix"
+          }
+        }
+      }
+    }
+  },
+  "execute_function": {
+    "name": "Execute Function",
+    "description": "Send a request to the selected vMix instance.",
+    "fields": {
+      "config_entry_id": {
+        "required": true,
+        "selector": {
+          "config_entry": {
+            "integration": "vmix"
+          }
+        }
+      },
+      "function": {
+        "required": true,
+        "selector": {
+          "text": {}
+        }
+      },
+      "input": {
+        "required": false,
+        "selector": {
+          "text": {}
+        }
+      },
+      "Value": {
+        "required": false,
+        "selector": {
+          "text": {}
+        }
+      },
+      "Duration": {
+        "required": false,
+        "selector": {
+          "text": {}
+        }
+      },
+      "SelectedName": {
+        "required": false,
+        "selector": {
+          "text": {}
+        }
+      },
+      "SelectedIndex": {
+        "required": false,
+        "selector": {
+          "text": {}
+        }
+      },
+      "input_mode": {
+        "default": "name",
+        "selector": {
+          "select": {
+            "options": [
+              "name",
+              "number",
+              "key"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
